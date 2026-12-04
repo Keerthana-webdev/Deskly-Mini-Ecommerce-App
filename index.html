@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Deskly: a demo shop with a working cart and a checkout preview.">
+  <title>Deskly - Mini Shop with Cart</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="products.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="#top">Deskly</a>
+      <a class="cart-link" id="cart-link" href="#cart" aria-label="Cart, 0 items">
+        Cart <span class="badge" id="cart-count">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="hero container" id="top">
+      <p class="eyebrow">Demo store</p>
+      <h1>Everything for a better desk</h1>
+      <p class="lead">Browse the catalogue, build your cart and preview checkout. Every product here is made up and no payment is ever taken.</p>
+    </section>
+
+    <div class="layout container">
+
+      <!-- Catalogue (rendered from the products array) -->
+      <section class="catalogue" aria-labelledby="shop-title">
+        <div class="section-head">
+          <h2 id="shop-title">Shop all</h2>
+          <p id="result-count" class="muted"></p>
+        </div>
+
+        <div class="toolbar">
+          <div id="filters" class="filters" role="group" aria-label="Filter by category"></div>
+          <label class="sort">
+            <span>Sort by</span>
+            <select id="sort">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+              <option value="name">Name: A to Z</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="grid" class="grid"></div>
+      </section>
+
+      <!-- Cart -->
+      <aside id="cart" class="cart" aria-labelledby="cart-title">
+        <h2 id="cart-title">Your cart</h2>
+
+        <div id="cart-body"></div>
+
+        <div id="cart-summary" hidden>
+          <p id="hint" class="hint"></p>
+          <dl class="summary">
+            <div class="row"><dt>Subtotal</dt><dd data-sum="subtotal"></dd></div>
+            <div class="row row-discount" data-discount-row hidden><dt>Discount</dt><dd data-sum="discount"></dd></div>
+            <div class="row"><dt>Delivery</dt><dd data-sum="delivery"></dd></div>
+            <div class="row row-total"><dt>Total</dt><dd data-sum="total"></dd></div>
+          </dl>
+        </div>
+
+        <div class="cart-actions">
+          <button id="checkout-btn" class="btn btn-light" type="button" disabled>Checkout preview</button>
+          <button id="clear-btn" class="link-btn" type="button" hidden>Clear cart</button>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Deskly is a practice project. Products and prices are made up and no payment is taken.</p>
+  </footer>
+
+  <!-- Checkout preview (modal dialog) -->
+  <dialog id="checkout" aria-labelledby="checkout-title">
+    <div class="dialog-inner">
+
+      <div id="review">
+        <h2 id="checkout-title">Order preview</h2>
+        <p class="demo-banner">Demonstration only. No payment is taken and nothing will be shipped.</p>
+        <ul id="order-list" class="order-list"></ul>
+        <dl class="summary summary-light">
+          <div class="row"><dt>Subtotal</dt><dd data-sum="subtotal"></dd></div>
+          <div class="row row-discount" data-discount-row hidden><dt>Discount</dt><dd data-sum="discount"></dd></div>
+          <div class="row"><dt>Delivery</dt><dd data-sum="delivery"></dd></div>
+          <div class="row row-total"><dt>Total</dt><dd data-sum="total"></dd></div>
+        </dl>
+        <div class="dialog-actions">
+          <button id="place-btn" class="btn" type="button">Place demo order</button>
+          <button id="back-btn" class="btn btn-ghost" type="button">Back to cart</button>
+        </div>
+      </div>
+
+      <div id="done" hidden>
+        <h2 id="done-title">Demo order placed</h2>
+        <p class="demo-banner">This was a demonstration. No payment was taken and nothing will be shipped.</p>
+        <p>Reference: <strong id="order-ref"></strong></p>
+        <div class="dialog-actions">
+          <button id="done-btn" class="btn" type="button">Continue shopping</button>
+        </div>
+      </div>
+
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+</body>
+</html>
